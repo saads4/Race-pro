@@ -1,0 +1,116 @@
+Daignoustic trouble code
+First Character (Letter): Indicates the system where the fault is detected:
+
+P: Powertrain (engine and transmission)
+B: Body (interior and comfort systems)
+C: Chassis (suspension and braking)
+U: Network (communication and wiring)
+Second Character (Digit): Specifies the code type:
+
+0: Generic code (applicable across all manufacturers)
+1: Manufacturer-specific code
+Third Character (Digit): Denotes the specific system or subsystem:
+
+1: Fuel and air metering
+2: Fuel and air metering (injector circuit)
+3: Ignition system or misfire
+4: Auxiliary emission controls
+5: Vehicle speed control and idle control system
+6: Computer output circuits
+7 and 8: Transmission-related
+Fourth and Fifth Characters (Digits): Provide a specific fault designation within the identified system.
+
+
+
+
+
+**Standard OBD-II PIDs (Service 01):**
+
+| PID (Hex) | Data Bytes Returned | Description                               | Units       |
+|-----------|---------------------|-------------------------------------------|-------------|
+| 00        | 4                   | PIDs supported [01 - 20]                  | Bitfield    |
+| 01        | 4                   | Monitor status since DTCs cleared         | Bitfield    |
+| 02        | 2                   | Freeze DTC                                |             |
+| 03        | 2                   | Fuel system status                        | Bitfield    |
+| 04        | 1                   | Calculated engine load                    | %           |
+| 05        | 1                   | Engine coolant temperature                | °C          |
+| 06        | 1                   | Short-term fuel trim—Bank 1               | %           |
+| 07        | 1                   | Long-term fuel trim—Bank 1                | %           |
+| 08        | 1                   | Short-term fuel trim—Bank 2               | %           |
+| 09        | 1                   | Long-term fuel trim—Bank 2                | %           |
+| 0A        | 1                   | Fuel pressure                             | kPa         |
+| 0B        | 1                   | Intake manifold absolute pressure         | kPa         |
+| 0C        | 2                   | Engine RPM                                | rpm         |
+| 0D        | 1                   | Vehicle speed                             | km/h        |
+| 0E        | 1                   | Timing advance                            | °           |
+| 0F        | 1                   | Intake air temperature                    | °C          |
+| 10        | 2                   | MAF air flow rate                         | g/s         |
+| 11        | 1                   | Throttle position                         | %           |
+| 12        | 1                   | Commanded secondary air status            | Bitfield    |
+| 13        | 1                   | Oxygen sensors present (in 2 banks)       | Bitfield    |
+| 14-1B     | 2                   | Oxygen sensor voltage and fuel trim       | V, %        |
+| 1C        | 1                   | OBD standards this vehicle conforms to    | Bitfield    |
+| 1D        | 1                   | Oxygen sensors present (in 4 banks)       | Bitfield    |
+| 1E        | 1                   | Auxiliary input status                    | Bitfield    |
+| 1F        | 2                   | Engine run time since start               | seconds     |
+| 20        | 4                   | PIDs supported [21 - 40]                  | Bitfield    |
+| 21        | 2                   | Distance traveled with MIL on             | km          |
+| 22        | 2                   | Fuel rail pressure (relative to manifold) | kPa         |
+| 23        | 2                   | Fuel rail pressure (diesel, or gasoline   |             |
+                                  |  direct inject)                           | kPa         |
+| 24-2B     | 4                   | Oxygen sensor 1-4 equivalence ratio and   |             |
+                                  |  voltage/current                          | Ratio, V/mA |
+| 2C        | 1                   | Commanded EGR                             | %           |
+| 2D        | 1                   | EGR error                                 | %           |
+| 2E        | 1                   | Commanded evaporative purge               | %           |
+| 2F        | 1                   | Fuel level input                          | %           |
+| 30        | 1                   | Number of warm-ups since codes cleared    | Count       |
+| 31        | 2                   | Distance traveled since codes cleared     | km          |
+| 32        | 2                   | Evap system vapor pressure                | Pa          |
+| 33        | 1                   | Barometric pressure                       | kPa         |
+| 34-3B     | 4                   | Oxygen sensor 1-4 equivalence ratio and   |             |
+                                  | voltage/current                           | Ratio, V/mA |
+| 3C        | 2                   | Catalyst temperature Bank 1, Sensor 1     | °C          |
+| 3D        | 2                   | Catalyst temperature Bank 2, Sensor 1     | °C          |
+| 3E        | 2                   | Catalyst temperature Bank 1, Sensor 2     | °C          |
+| 3F        | 2                   | Catalyst temperature Bank 2, Sensor 2     | °C          |
+| 40        | 4                   | PIDs supported [41 - 60]                  | Bitfield    |
+| 41        | 4                   | Monitor status this drive cycle           | Bitfield    |
+| 42        | 2                   | Control module voltage                    | V           |
+| 43        | 2                   | Absolute load value                       | %           |
+| 44        | 2                   | Fuel/air commanded equivalence ratio      | Ratio       |
+| 45        | 1                   | Relative throttle position                | %           |
+| 46        | 1                   | Ambient air temperature                   | °C          |
+| 47        | 1                   | Absolute throttle position B              | %           |
+| 48        | 1                   | Absolute throttle position C              | %           |
+| 49        | 1                   | Accelerator pedal position D              | %           |
+| 4A        | 1                   | Accelerator pedal position E              | %           |
+| 4B        | 1                   | Accelerator pedal position F              | %           |
+| 4C        | 1                   | Commanded throttle actuator               | %           |
+| 4D        | 2                   | Time run with MIL on                      | minutes     |
+| 4E        | 2                   | Time since trouble codes cleared          | minutes     |
+| 4F        | 2                   | Maximum value for fuel–air equivalence    |             |
+                                  | ratio, oxygen sensor voltage, oxygen      |             |
+                                  | sensor current, and intake manifold       |             |
+                                  | absolute pressure                         | Ratio, V, mA, kPa |
+| 50        | 2                   | Maximum value for air flow rate from mass |             |
+                                  |  air flow sensor                          | g/s         |
+| 51        | 2                   | Fuel Type                                 |             |
+| 52        | 1                   | Ethanol fuel %                            | %           |
+| 53        | 2                   | Absolute Evap system vapor pressure       | kPa         |
+| 54        | 2                   | Evap system vapor pressure                | Pa          |
+| 55        | 1                   | Short-term secondary oxygen sensor        |             |
+                                  | trim—Bank 1, Bank 3                       | %           |
+| 56        | 1                   | Long-term secondary oxygen sensor         |             |
+                                  | trim—Bank 1, Bank 3                       | %           |
+| 57        | 1                   | Short 
+
+
+
+
+
+Code to recieve a comand from the car 
+import obd
+connection = obd.OBD()
+
+r = connection.query(obd.commands.RPM)
